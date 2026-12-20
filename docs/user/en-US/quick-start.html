@@ -270,12 +270,21 @@
 <ol class="arabic">
 <li><p>From <a class="reference external" href="https://github.com/hygn/Mixlyzer/releases">Releases</a>, download <code class="docutils literal notranslate"><span class="pre">Mixlyzer-macOS-ARM64.tar.gz</span></code> for a Mac with Apple silicon (M1 or later), or <code class="docutils literal notranslate"><span class="pre">Mixlyzer-macOS-X64.tar.gz</span></code> for an Intel Mac.</p></li>
 <li><p>Double-click the file to extract <code class="docutils literal notranslate"><span class="pre">Mixlyzer.app</span></code>, and move it to <strong>Applications</strong>.</p></li>
-<li><p>Mixlyzer is not signed by Apple, so macOS blocks it the first time. Open <strong>Terminal</strong> and run this once:</p>
+<li><p>Mixlyzer is not signed by Apple, so macOS blocks it the first time. Allow it once in one of these two ways.</p>
+<p><strong>Allow it in System Settings</strong></p>
+<ol class="arabic simple">
+<li><p>Open Mixlyzer from <strong>Applications</strong>. When a window says “Mixlyzer” was not opened, click <strong>Done</strong>.</p></li>
+<li><p>Open <strong>System Settings</strong> → <strong>Privacy &amp; Security</strong>, and scroll down to <strong>Security</strong>.</p></li>
+<li><p>Next to the message that “Mixlyzer” was blocked, click <strong>Open Anyway</strong>, and confirm with your password or Touch ID.</p></li>
+<li><p>In the window that appears again, click <strong>Open Anyway</strong>.</p></li>
+</ol>
+<p><strong>Allow it in Terminal</strong></p>
+<p>Open <strong>Terminal</strong> and run this once:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">xattr</span> <span class="o">-</span><span class="n">dr</span> <span class="n">com</span><span class="o">.</span><span class="n">apple</span><span class="o">.</span><span class="n">quarantine</span> <span class="o">/</span><span class="n">Applications</span><span class="o">/</span><span class="n">Mixlyzer</span><span class="o">.</span><span class="n">app</span>
 </pre></div>
 </div>
 </li>
-<li><p>Open Mixlyzer from <strong>Applications</strong>.</p></li>
+<li><p>From then on, open Mixlyzer from <strong>Applications</strong>.</p></li>
 </ol>
 <blockquote>
 <div><p>On macOS, your library and settings are saved in <code class="docutils literal notranslate"><span class="pre">~/Library/Application</span> <span class="pre">Support/Mixlyzer</span></code>. Where this guide says “the app folder”, it means that folder.</p>
