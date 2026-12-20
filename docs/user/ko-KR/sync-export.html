@@ -1,0 +1,543 @@
+<!doctype html>
+<html class="no-js" lang="ko-KR" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="색인" href="genindex.html"><link rel="search" title="검색" href="search.html"><link rel="next" title="백업과 복원" href="backup.html"><link rel="prev" title="재생과 컨트롤러" href="playback.html">
+        <link rel="prefetch" href="_static/mixlyzer.png" as="image">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>DJ 소프트웨어 연동과 내보내기 - Mixlyzer 사용 설명서</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/user.css?v=b530aa92" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     <a class="lang-link" data-lang="en-US" href="../en-US/README.html">English</a> · <b>한국어</b> · <a class="lang-link" data-lang="ja-JP" href="../ja-JP/README.html">日本語</a> 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="README.html"><div class="brand">Mixlyzer 사용 설명서</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="README.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="_static/mixlyzer.png" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">Mixlyzer 사용 설명서</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="검색" name="q" aria-label="검색">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quick-start.html">빠른 시작</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen.html">화면 구성</a></li>
+<li class="toctree-l1"><a class="reference internal" href="library.html">라이브러리</a></li>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">편집기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="playback.html">재생과 컨트롤러</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">DJ 소프트웨어 연동과 내보내기</a></li>
+<li class="toctree-l1"><a class="reference internal" href="backup.html">백업과 복원</a></li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html">설정</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcuts.html">단축키</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/sync-export.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="dj">
+<h1>DJ 소프트웨어 연동과 내보내기<a class="headerlink" href="#dj" title="Link to this heading">¶</a></h1>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>보낼 곳</p></th>
+<th class="head"><p>방법</p></th>
+<th class="head"><p>들어가는 것</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rekordbox</p></td>
+<td><p>Rekordbox XML</p></td>
+<td><p>비트그리드, 키, CUE 포인트(메모리 큐로), JumpCUE(핫큐로), 플레이리스트</p></td>
+</tr>
+<tr class="row-odd"><td><p>rekordbox</p></td>
+<td><p>동기화 탭 &gt; 프레이즈</p></td>
+<td><p>프레이즈</p></td>
+</tr>
+<tr class="row-even"><td><p>Serato DJ</p></td>
+<td><p>동기화 탭 &gt; 파일 태그</p></td>
+<td><p>비트그리드, 핫큐</p></td>
+</tr>
+<tr class="row-odd"><td><p>다른 DJ 소프트웨어</p></td>
+<td><p>동기화 탭 &gt; 파일 태그</p></td>
+<td><p>제목, 아티스트, 앨범, 코멘트, BPM, 키</p></td>
+</tr>
+<tr class="row-even"><td><p>DAW</p></td>
+<td><p>내보내기 탭 &gt; DAW 템포 맵</p></td>
+<td><p>템포(램프 포함), 마디, 전조</p></td>
+</tr>
+<tr class="row-odd"><td><p>오디오 파일</p></td>
+<td><p>내보내기 탭 &gt; 오디오 렌더링</p></td>
+<td><p>템포나 키를 바꾼 오디오, JumpCUE로 점프한 오디오</p></td>
+</tr>
+<tr class="row-even"><td><p>음악 분석 도구</p></td>
+<td><p>내보내기 탭 &gt; JAMS</p></td>
+<td><p>비트, 템포, 키, 프레이즈, CUE 포인트, JumpCUE</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="rekordbox">
+<h2>rekordbox<a class="headerlink" href="#rekordbox" title="Link to this heading">¶</a></h2>
+<section id="rekordbox-xml">
+<h3>Rekordbox XML<a class="headerlink" href="#rekordbox-xml" title="Link to this heading">¶</a></h3>
+<p>Mixlyzer는 라이브러리를 Rekordbox XML 파일에 계속 기록합니다. 곡을 분석하거나 편집을 저장하면 그 곡이 자동으로 반영됩니다. 기본 위치는 앱 폴더의 <code class="docutils literal notranslate"><span class="pre">rekordbox.xml</span></code>입니다.</p>
+<p>rekordbox에서 가져오기:</p>
+<ol class="arabic simple">
+<li><p>rekordbox의 환경 설정 &gt; [고급] &gt; [데이터베이스]에서 [rekordbox xml]의 Imported Library로 이 XML을 지정합니다.</p></li>
+<li><p>환경 설정 &gt; [표시] &gt; [레이아웃]에서 [rekordbox xml]을 켭니다.</p></li>
+<li><p>트리 뷰의 [rekordbox xml]에서 곡이나 플레이리스트를 컬렉션으로 가져옵니다.</p></li>
+</ol>
+<p>Mixlyzer에서 곡을 고친 뒤에는 같은 곡을 다시 가져오면 rekordbox에 반영됩니다.</p>
+<p>rekordbox에는 템포 램프가 없어서, 템포가 서서히 바뀌는 구간은 짧은 일정 템포 구간 여러 개로 나누어 씁니다. 얼마나 잘게 나눌지는 <strong>설정 &gt; 라이브러리 &gt; Rekordbox</strong>의 <strong>템포 램프 허용 오차</strong>에서 정합니다.</p>
+</section>
+<section id="id1">
+<h3>프레이즈<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>Rekordbox XML에는 프레이즈를 넣을 수 없어서, 프레이즈는 rekordbox의 분석 파일에 직접 씁니다. 여러 곡을 선택하면 한 번에 씁니다.</p>
+<ol class="arabic simple">
+<li><p>먼저 XML로 곡을 rekordbox에 가져옵니다. 프레이즈는 rekordbox가 가진 비트그리드 위에 쓰이기 때문입니다.</p></li>
+<li><p>rekordbox를 닫습니다.</p></li>
+<li><p>Mixlyzer의 트랙 패널 &gt; <strong>동기화</strong> 탭에서 <strong>프레이즈</strong>를 체크하고 <strong>동기화</strong>를 누릅니다.</p></li>
+<li><p>미리보기 창에서 rekordbox의 지금 프레이즈와 쓸 프레이즈를 비교하고, <strong>쓰기 전 백업</strong>을 고른 뒤 <strong>프레이즈 쓰기</strong>를 누릅니다.</p></li>
+</ol>
+<p>여러 곡을 선택했으면 미리보기 창이 바로 열리고, 왼쪽에 곡 목록이 한 페이지에 100곡씩 나옵니다. 곡을 누르면 그 곡의 변경이 보이고, 쓰지 않을 곡은 체크를 풉니다. 곡은 창이 열려 있는 동안 읽으며, 모두 읽으면 <strong>프레이즈 쓰기</strong>를 누를 수 있습니다. 쓸 수 없는 곡(rekordbox 컬렉션에 없거나 rekordbox가 분석하지 않은 곡)과 rekordbox의 프레이즈가 이미 같은 곡은 목록에 회색으로 표시되며, 누르면 이유가 보입니다. rekordbox가 실행 중이면 목록 위에 그렇게 표시됩니다.</p>
+<p><img alt="여러 곡의 프레이즈 쓰기" src="_images/win_write_phrases_several.png" /></p>
+<p>프레이즈는 창이 열린 채로 쓰며, 창에 진행 상황과 결과가 나옵니다. 실패한 곡은 회색으로 바뀌고 <strong>취소</strong>는 <strong>닫기</strong>로 바뀝니다. 쓰는 도중에 창을 닫으면 쓰고 있던 곡까지만 쓰고 멈추며, 실패한 곡 수를 이유별로 창에 보여 줍니다(곡마다의 이유는 자세한 내용에서 볼 수 있습니다).</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>쓰기 전 백업</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>없음</p></td>
+<td><p>백업하지 않습니다</p></td>
+</tr>
+<tr class="row-odd"><td><p>분석 파일 (.EXT)</p></td>
+<td><p>프레이즈를 쓰는 파일 하나</p></td>
+</tr>
+<tr class="row-even"><td><p>트랙의 분석 폴더 전체</p></td>
+<td><p>그 곡의 rekordbox 분석 파일 전부</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>되돌리려면 rekordbox를 닫고 같은 탭의 <strong>백업에서 복원</strong>을 누릅니다.</p>
+<p>rekordbox의 프레이즈는 mood(High / Mid / Low)마다 이름이 정해져 있습니다. 어떤 mood로 쓸지, Mixlyzer의 각 라벨을 rekordbox의 어느 이름으로 쓸지는 <strong>설정 &gt; 라이브러리 &gt; Rekordbox</strong>의 <strong>Rekordbox 프레이즈</strong>에서 정합니다.</p>
+</section>
+</section>
+<section id="serato-dj">
+<h2>Serato DJ<a class="headerlink" href="#serato-dj" title="Link to this heading">¶</a></h2>
+<p>Serato는 파일 태그에서 비트그리드와 핫큐를 읽습니다.</p>
+<ol class="arabic simple">
+<li><p>트랙 패널 &gt; <strong>동기화</strong> 탭의 <strong>파일 태그</strong>에서 <strong>Serato 비트그리드와 핫큐</strong>를 체크합니다.</p></li>
+<li><p><strong>태그 쓰기</strong>를 누르고, 확인 창에서 내용을 확인한 뒤 씁니다.</p></li>
+</ol>
+<p>핫큐 8개를 무엇으로 채울지(JumpCUE, CUE 포인트, 또는 둘 다), Serato에서 찍은 핫큐를 남길지, 비트그리드를 잠글지는 <strong>설정 &gt; 라이브러리 &gt; Serato</strong>에서 정합니다. Serato에는 메모리 큐가 없어서 CUE 포인트도 핫큐가 됩니다.</p>
+</section>
+<section id="id2">
+<h2>파일 태그<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p><img alt="동기화 탭" src="_images/track_tab_sync.png" /></p>
+<p>라이브러리의 값을 음악 파일의 태그에 씁니다. DJ 소프트웨어가 파일에서 제목이나 BPM, 키를 읽을 때 Mixlyzer에서 고친 값이 보이게 됩니다.</p>
+<ol class="arabic simple">
+<li><p>트랙 패널 &gt; <strong>동기화</strong> 탭에서 쓸 항목을 체크합니다(제목, 아티스트, 앨범, 코멘트, BPM, Key).</p></li>
+<li><p><strong>태그 쓰기</strong>를 누릅니다.</p></li>
+<li><p>확인 창에 파일의 지금 값과 쓸 값이 나란히 나옵니다. 쓰지 않을 항목은 체크를 풉니다.</p></li>
+<li><p><strong>쓰기 전 백업</strong>을 고르고 씁니다.</p></li>
+</ol>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>쓰기 전 백업</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>없음</p></td>
+<td><p>백업하지 않습니다</p></td>
+</tr>
+<tr class="row-odd"><td><p>태그만</p></td>
+<td><p>바뀌는 부분만 저장합니다(몇 KB). 파일을 정확히 원래대로 되돌릴 수 있습니다</p></td>
+</tr>
+<tr class="row-even"><td><p>파일 전체</p></td>
+<td><p>파일 전체를 복사합니다</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>코멘트를 체크하고 <strong>코멘트 뒤에 타이업 붙이기</strong>를 켜면 코멘트 뒤에 <code class="docutils literal notranslate"><span class="pre">[작품</span> <span class="pre">OP;</span> <span class="pre">다른</span> <span class="pre">작품</span> <span class="pre">ED]</span></code> 형식으로 타이업을 붙입니다. 언어와 타이업마다 함께 쓸 것은 Rekordbox XML과 똑같이 <strong>설정 &gt; 라이브러리 &gt; 일반</strong>에서 정합니다. 라이브러리의 코멘트는 바뀌지 않습니다.</p></li>
+<li><p>Key는 일반 조성 표기(Am, F#)로 씁니다. MP4 / M4A 파일에는 BPM이 정수로만 들어갑니다.</p></li>
+<li><p>되돌리려면 <strong>백업에서 복원</strong>을 누르고 백업을 고릅니다.</p></li>
+<li><p>오디오 데이터는 건드리지 않고 태그만 씁니다.</p></li>
+<li><p>여러 곡을 선택하면 한 번에 씁니다. 확인 창이 바로 열려 모든 파일을 한 페이지에 100개씩 보여 주고, 창이 열려 있는 동안 파일을 읽습니다. 모두 읽으면 <strong>태그 쓰기</strong>를 누를 수 있습니다. 읽지 못한 파일과 이미 같은 값인 파일은 목록에 회색으로 표시되며, 누르면 이유가 보입니다. 태그는 창이 열린 채로 쓰며 진행 상황과 결과가 창에 나옵니다. 쓰는 도중에 창을 닫으면 쓰고 있던 파일까지만 쓰고 멈춥니다. <strong>Rekordbox XML과 동기화</strong>가 켜져 있으면 쓴 뒤 XML도 갱신됩니다.</p></li>
+</ul>
+<p><img alt="여러 곡의 태그 쓰기" src="_images/win_write_tags_several.png" /></p>
+<p>반대로 파일의 태그를 라이브러리로 다시 읽으려면 트랙 목록에서 오른쪽 클릭 &gt; <strong>태그 다시 읽기</strong>를 고릅니다.</p>
+</section>
+<section id="id3">
+<h2>내보내기<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p><img alt="내보내기 탭" src="_images/track_tab_export.png" /></p>
+<p>트랙 패널 &gt; <strong>내보내기</strong> 탭에서 합니다. 결과 파일은 <strong>대상 폴더</strong>에 저장됩니다.</p>
+<section id="id4">
+<h3>템포 변경, 키 변경<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>오디오 렌더링과 DAW 템포 맵에 적용할 템포와 키입니다.</p>
+<ul class="simple">
+<li><p><strong>템포</strong>: 트랙 템포에서 ±100%까지 바꾸거나, <strong>목표 BPM</strong>으로 정합니다.</p></li>
+<li><p><strong>키</strong>: ±6반음까지 바꾸거나, <strong>목표 키</strong>로 정합니다(같은 장조 / 단조 안에서 가장 가까운 쪽으로 옮깁니다).</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>오디오 렌더링<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>곡을 WAV 파일로 씁니다. 템포나 키를 바꾸려면 Native 오디오 엔진이 필요합니다.</p>
+<ul class="simple">
+<li><p><strong>점프 시작</strong> / <strong>점프 대상</strong>: 점프 시작 JumpCUE까지 재생한 뒤 점프 대상 JumpCUE부터 이어서 씁니다. <strong>점프 없음</strong>이면 곡 전체입니다.</p></li>
+<li><p><strong>변경한 템포로</strong>, <strong>변경한 키로</strong>: 위에서 정한 템포와 키를 적용합니다. 둘 다 켤 수 있습니다.</p></li>
+</ul>
+<p>파일 이름에 바꾼 템포와 키가 붙습니다(예: <code class="docutils literal notranslate"><span class="pre">_150BPM_key+2</span></code>).</p>
+<p>오디오 렌더링은 한 곡씩만 할 수 있어서, 여러 곡을 선택하면 꺼집니다.</p>
+</section>
+<section id="daw">
+<h3>DAW 템포 맵<a class="headerlink" href="#daw" title="Link to this heading">¶</a></h3>
+<p>곡의 비트그리드를 MIDI 파일로 씁니다. 템포(램프 포함), 마디, 전조가 들어갑니다. DAW에서 오디오를 프로젝트 맨 앞에 두고, 같은 위치에 이 MIDI 파일의 템포 맵을 가져옵니다. <strong>변경한 템포로</strong>, <strong>변경한 키로</strong>를 켜면 렌더링한 오디오에 맞는 템포 맵이 됩니다.</p>
+</section>
+<section id="jams">
+<h3>JAMS<a class="headerlink" href="#jams" title="Link to this heading">¶</a></h3>
+<p>비트, 템포, 키, 프레이즈, CUE 포인트, JumpCUE를 음악 분석 도구용 JAMS 파일로 씁니다.</p>
+<ul class="simple">
+<li><p><strong>파일 경로 포함</strong>: 오디오 파일의 경로를 씁니다. 끄면 오디오 데이터로만 파일을 식별합니다.</p></li>
+<li><p><strong>트랙 UID 포함</strong>: 이 라이브러리에서 곡의 ID를 씁니다.</p></li>
+</ul>
+</section>
+<section id="id6">
+<h3>여러 곡 한 번에<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p><img alt="여러 곡을 선택한 내보내기 탭" src="_images/track_tab_export_several.png" /></p>
+<p>여러 곡을 선택하면 내보내기 탭에 곡 수가 나오고, <strong>MIDI 내보내기</strong>와 <strong>JAMS 내보내기</strong>가 곡마다 파일을 하나씩 씁니다.</p>
+<ul class="simple">
+<li><p>템포와 키는 정한 %와 반음만큼, 각 곡의 BPM과 키에서 바뀝니다. <strong>목표 BPM</strong>과 <strong>목표 키</strong>는 꺼집니다.</p></li>
+<li><p>파일 이름은 한 곡일 때와 같습니다(템포 맵은 각 곡의 목표 BPM이 붙습니다). 이름이 같은 곡이 또 있으면 <code class="docutils literal notranslate"><span class="pre">_2</span></code>가 붙습니다.</p></li>
+<li><p>대상 폴더에 이미 같은 이름의 파일이 있으면 한 번만 묻습니다. <strong>덮어쓰기</strong>는 덮어쓰고, <strong>있는 파일 건너뛰기</strong>는 건너뛰고, <strong>취소</strong>는 아무것도 쓰지 않습니다.</p></li>
+<li><p>끝나면 쓴 파일 수와 실패한 곡 수를 이유별로 한 창에 보여 줍니다. 곡마다의 이유는 자세한 내용에서 볼 수 있습니다.</p></li>
+</ul>
+</section>
+</section>
+<section id="id7">
+<h2>분석 가져오기<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<p>JAMS 파일(<code class="docutils literal notranslate"><span class="pre">.jams</span></code>)이나 DAW에서 내보낸 템포 맵(<code class="docutils literal notranslate"><span class="pre">.mid</span></code>)을 분석한 곡의 행에 끌어다 놓으면, 파일의 내용과 지금 분석을 비교하는 창이 열립니다. 비트그리드, 키, 프레이즈, CUE 포인트, JumpCUE 중 가져올 것을 체크하면 그 부분만 바꿉니다.</p>
+</section>
+<section id="id8">
+<h2>로컬 앱<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<p>같은 컴퓨터의 다른 프로그램이 Mixlyzer에 분석을 요청하고 결과를 받을 수 있습니다. 기본으로 꺼져 있습니다.</p>
+<ol class="arabic simple">
+<li><p><strong>설정 &gt; 라이브러리 &gt; 로컬 앱</strong>에서 <strong>이 컴퓨터의 앱이 분석을 요청할 수 있게 하기</strong>를 켜고 <strong>적용</strong>을 누릅니다.</p></li>
+<li><p><strong>앱 페어링</strong>을 누르고, 2분 안에 연결할 프로그램에서 페어링을 요청합니다.</p></li>
+<li><p>프로그램에 표시된 4자리 코드를 Mixlyzer에 입력합니다.</p></li>
+</ol>
+<p>페어링한 앱은 같은 페이지의 목록에서 <strong>페어링 해제</strong>로 끊을 수 있습니다. 프로그램을 만드는 분은 <a class="reference external" href="https://github.com/hygn/Mixlyzer/blob/main/docs/local_api.md">로컬 API 문서</a>를 참고하세요.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="backup.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">백업과 복원</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="playback.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">재생과 컨트롤러</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Mixlyzer contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">DJ 소프트웨어 연동과 내보내기</a><ul>
+<li><a class="reference internal" href="#rekordbox">rekordbox</a><ul>
+<li><a class="reference internal" href="#rekordbox-xml">Rekordbox XML</a></li>
+<li><a class="reference internal" href="#id1">프레이즈</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#serato-dj">Serato DJ</a></li>
+<li><a class="reference internal" href="#id2">파일 태그</a></li>
+<li><a class="reference internal" href="#id3">내보내기</a><ul>
+<li><a class="reference internal" href="#id4">템포 변경, 키 변경</a></li>
+<li><a class="reference internal" href="#id5">오디오 렌더링</a></li>
+<li><a class="reference internal" href="#daw">DAW 템포 맵</a></li>
+<li><a class="reference internal" href="#jams">JAMS</a></li>
+<li><a class="reference internal" href="#id6">여러 곡 한 번에</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id7">분석 가져오기</a></li>
+<li><a class="reference internal" href="#id8">로컬 앱</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=6e1a35a3"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/lang.js?v=ae5cc0aa"></script>
+    </body>
+</html>

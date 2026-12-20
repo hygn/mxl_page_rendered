@@ -1,0 +1,600 @@
+<!doctype html>
+<html class="no-js" lang="ja-JP" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="索引" href="genindex.html"><link rel="search" title="検索" href="search.html"><link rel="next" title="エディター" href="editor.html"><link rel="prev" title="画面構成" href="screen.html">
+        <link rel="prefetch" href="_static/mixlyzer.png" as="image">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>ライブラリ - Mixlyzer ユーザーガイド</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/user.css?v=b530aa92" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     <a class="lang-link" data-lang="en-US" href="../en-US/README.html">English</a> · <a class="lang-link" data-lang="ko-KR" href="../ko-KR/README.html">한국어</a> · <b>日本語</b> 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="README.html"><div class="brand">Mixlyzer ユーザーガイド</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="README.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="_static/mixlyzer.png" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">Mixlyzer ユーザーガイド</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="検索" name="q" aria-label="検索">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quick-start.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen.html">画面構成</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">ライブラリ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="playback.html">再生とコントローラー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sync-export.html">DJ ソフトとの連携とエクスポート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="backup.html">バックアップと復元</a></li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html">環境設定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcuts.html">キーボードショートカット</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/library.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="id1">
+<h1>ライブラリ<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p><img alt="ライブラリ" src="_images/library.png" /></p>
+<p>左から、ソースパネル、検索欄とトラックの一覧、トラックパネルです。</p>
+<section id="id2">
+<h2>曲の追加<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>結果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ファイルやフォルダーをトラックの一覧にドラッグ＆ドロップ</p></td>
+<td><p>解析してライブラリに追加します。フォルダーはサブフォルダーまで含みます</p></td>
+</tr>
+<tr class="row-odd"><td><p>ファイルやフォルダーをプレイリストにドラッグ＆ドロップ</p></td>
+<td><p>解析して、ライブラリとそのプレイリストに追加します</p></td>
+</tr>
+<tr class="row-even"><td><p>ローカルフォルダーで曲を選び、右クリック &gt; <strong>トラックを解析</strong></p></td>
+<td><p>選んだ曲を解析して追加します</p></td>
+</tr>
+<tr class="row-odd"><td><p>ファイル 1 つをデッキエリアにドラッグ＆ドロップ</p></td>
+<td><p>すぐに再生し、解析が終わるとライブラリに追加します</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>まだ解析していない曲は、一覧に薄く表示されます。ステータスバーに残りの曲数が表示され、個々の解析はメニューバーの<strong>タスク</strong>で確認できます。</p>
+</section>
+<section id="id3">
+<h2>トラックの一覧<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>ダブルクリック</strong>：デッキにロードします。ロードした曲は緑色で表示されます。</p></li>
+<li><p><strong>列見出しをクリック</strong>：その列で並べ替えます。タイトル、アーティスト、アルバム、タイアップは読みの順にも並べ替えられます（<strong>環境設定 &gt; 検索 &gt; 名前の並び順</strong>）。アルバムの列では、アルバムの曲がディスク番号とトラック番号の順に並びます。</p></li>
+<li><p>表示する列とその順序は、<strong>環境設定 &gt; 表示 &gt; ライブラリ</strong>で設定します。</p></li>
+</ul>
+<p>右クリックメニュー：</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>動作</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>エクスプローラーで表示</p></td>
+<td><p>ファイルのあるフォルダーを開きます（macOS では <strong>Finder で表示</strong>、Linux では <strong>ファイルマネージャーで表示</strong>）</p></td>
+</tr>
+<tr class="row-odd"><td><p>ライブラリから削除</p></td>
+<td><p>確認のあと、曲を解析と編集ごとライブラリから外します。音楽ファイルは削除しません</p></td>
+</tr>
+<tr class="row-even"><td><p>トラックの編集</p></td>
+<td><p>トラックパネルの編集タブを開きます（1 曲のみ）</p></td>
+</tr>
+<tr class="row-odd"><td><p>トラックを解析 / トラックを再解析</p></td>
+<td><p>曲を（もう一度）解析します。再解析では、今回だけ使う解析オプションを選べます</p></td>
+</tr>
+<tr class="row-even"><td><p>タグを再読み込み</p></td>
+<td><p>ファイルのタグを読み直し、ライブラリと異なる値を表示して、選んだものだけを反映します</p></td>
+</tr>
+<tr class="row-odd"><td><p>トラックのエクスポート</p></td>
+<td><p>トラックパネルのエクスポートタブを開きます</p></td>
+</tr>
+<tr class="row-even"><td><p>プレイリストから削除</p></td>
+<td><p>プレイリストを表示しているときだけ表示されます</p></td>
+</tr>
+<tr class="row-odd"><td><p>プレイリストに追加</p></td>
+<td><p>選んだプレイリストに入れます</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id4">
+<h2>検索<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>検索欄に入力すると、すぐに絞り込まれます。右側のリストで検索する列を選べます（<strong>すべて</strong>は表示中のすべての列）。</p>
+<p>検索語があるあいだは、よく一致する曲ほど上に来ます。列見出しをクリックすると、検索語を消すまでその列の順に並べ替えます。</p>
+<section id="id5">
+<h3>韓国語、日本語、中国語の検索<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>タイトル、アーティスト、アルバム、タイアップは、元の表記でなくても読みで見つかります。</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>入力</p></th>
+<th class="head"><p>見つかる曲</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ゆめじ</span></code></p></td>
+<td><p>夢路らびりんす（漢字をかなで）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">유메지</span></code></p></td>
+<td><p>夢路らびりんす（日本語をハングルで読んだ表記）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">yumeji</span></code></p></td>
+<td><p>夢路らびりんす（ローマ字）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ㅇㅇㅋㄱ</span></code></p></td>
+<td><p>宵加減テトラゴン（요이카겐 の初声）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">킨이로</span></code></p></td>
+<td><p>Happy★Pretty★Clover（タイアップ作品 きんいろモザイク）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">사랑하는</span> <span class="pre">소행성</span></code></p></td>
+<td><p>歩いていこう！（タイアップ作品の韓国語タイトル）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tkfkdgksms</span></code></p></td>
+<td><p>歩いていこう！（キーボードを英字入力のまま打った <code class="docutils literal notranslate"><span class="pre">사랑하는</span></code>）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img alt="かなで日本語のタイトルを探す" src="_images/library_search_kana.png" /></p>
+<ul class="simple">
+<li><p><strong>あいまい</strong>：オンにすると（初期設定）、読みが似ている名前も見つけます（入力した読みが 6 文字以上のとき）。入力ミスがあっても見つけられます。</p></li>
+<li><p><strong>表記どおり</strong>：オンにすると、読みではなく書かれた文字のとおりに探します（このとき<strong>あいまい</strong>は使えません）。キーボードで打たない記号（♡ ☆ 〜）は無視するので、恋カナ で 恋♡カナ が見つかります。</p></li>
+<li><p>漢字をどの言語で読むか、ハングルをどう読むかは、<strong>環境設定 &gt; 検索</strong>で設定します。</p></li>
+</ul>
+</section>
+<section id="id6">
+<h3>フィルター<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ボタン</p></th>
+<th class="head"><p>見つかる曲</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>フレーズ</p></td>
+<td><p>選んだラベルのフレーズがある曲。そのフレーズ内の BPM やキーも条件にできます</p></td>
+</tr>
+<tr class="row-odd"><td><p>BPM →</p></td>
+<td><p>BPM があるテンポから別のテンポへ変わる曲</p></td>
+</tr>
+<tr class="row-even"><td><p>Key →</p></td>
+<td><p>キーがあるキーから別のキーへ変わる曲</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>キーの条件で<strong>相性</strong>をオンにすると、Alphanumeric ホイールで ±1 と平行調も合うものとみなします。BPM → と Key → の条件の<strong>最初</strong>は最初の区間で変わる曲だけを探し、<strong>最小区間</strong>は変わる前後がそれぞれどれだけ続く必要があるかを決めます。<strong>AND</strong> / <strong>OR</strong>で、複数の条件をすべて満たす必要があるか、1 つでも満たせばよいかを選び、<strong>クリア</strong>ですべての条件を消去します。</p>
+</section>
+</section>
+<section id="id7">
+<h2>音楽で検索<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<p>検索欄の左にあるマイクボタン（<code class="docutils literal notranslate"><span class="pre">Alt+M</span></code>）をクリックすると、マイクで聞き取ってライブラリから曲を探します。メロディーを口ずさんでも、歌っても、口笛を吹いてもかまいません。スマートフォンで曲を流してもかまいません。</p>
+<ul class="simple">
+<li><p>聞き取っている間、結果は随時更新され、最も可能性の高い曲が上に来ます。</p></li>
+<li><p>入力デバイスの名前をクリックすると、別のマイクを選べます。</p></li>
+<li><p>結果をダブルクリックすると、その曲をロードして見つかった位置へ移動します。</p></li>
+<li><p>見つからないときは、8 秒以上口ずさむか口笛を吹いてください。</p></li>
+<li><p>マイクボタンをもう一度クリックすると聞き取りを止め、閉じるボタンをクリックすると元の一覧に戻ります。</p></li>
+</ul>
+<p>曲を見つけるには、検索のインデックスに入っている必要があります。インデックスは解析のときに作られ、<strong>環境設定 &gt; 検索 &gt; 音楽で検索</strong>で確認して、<strong>今すぐインデックス作成</strong>で足りない曲を補います。</p>
+</section>
+<section id="id8">
+<h2>ソースパネル<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ソース</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ライブラリ</p></td>
+<td><p>解析したすべての曲</p></td>
+</tr>
+<tr class="row-odd"><td><p>ミックス候補</p></td>
+<td><p>ロードした曲の次（または前）につなぎやすい曲。BPM が近い順</p></td>
+</tr>
+<tr class="row-even"><td><p>関連する曲</p></td>
+<td><p>ロードした曲と<strong>同じアーティスト</strong>、<strong>同じアルバム</strong>、<strong>同じタイアップ作品</strong>の曲、同じ曲の<strong>バージョン違い</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>バージョン違いがある曲</p></td>
+<td><p>ライブラリ内にバージョンが 2 つ以上ある曲。同じ曲どうしをまとめて表示します</p></td>
+</tr>
+<tr class="row-even"><td><p>プレイリスト</p></td>
+<td><p>作成したプレイリストとフォルダー</p></td>
+</tr>
+<tr class="row-odd"><td><p>ローカルフォルダー</p></td>
+<td><p><strong>環境設定 &gt; ライブラリ &gt; 一般</strong>の<strong>ローカルの音楽フォルダー</strong>で指定したフォルダー。解析していないファイルも表示されます。右クリック &gt; <strong>フォルダーを更新</strong>で読み直します</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id9">
+<h3>ミックス候補<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<p><img alt="ミックス候補" src="_images/library_mix.png" /></p>
+<p>ミックス候補を選ぶと、検索欄の右に条件が表示されます。</p>
+<ul class="simple">
+<li><p><strong>次の曲</strong> / <strong>前の曲</strong>：次の曲は、ロードした曲の間奏やアウトロから曲の頭で入ってくる曲、前の曲は、間奏やアウトロからロードした曲の頭へつながる曲を探します</p></li>
+<li><p><strong>BPM ±%</strong>：2 曲がつながる地点で許容するテンポの差（一方がもう一方の半分や 2 倍でもかまいません）</p></li>
+<li><p><strong>Key</strong>：2 曲がつながる地点のキーが同じか、平行調か、Alphanumeric ホイールで ±1 の曲だけ</p></li>
+<li><p><strong>AND</strong> / <strong>OR</strong>：BPM とキーの条件をすべて満たす必要があるか、1 つでも満たせばよいか</p></li>
+</ul>
+<p>行にマウスを重ねると、2 曲がつながる地点の BPM とキーを表示します。</p>
+</section>
+<section id="id10">
+<h3>バージョン違い<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<p>同じ曲の別バージョンは、オーディオから探します。インスト（Inst、Off Vocal）、TV サイズ、別の歌い手のバージョン、別のストアで購入した同じ音源がすべてまとめられます。行にマウスを重ねると、2 つのバージョンがどう違うか（同じミックス、短い編集、長いバージョン、一部の区間が異なる）を表示します。</p>
+</section>
+<section id="id11">
+<h3>プレイリスト<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<p>右クリックで<strong>新規プレイリスト</strong>、<strong>新規フォルダー</strong>、<strong>名前を変更</strong>、<strong>上へ移動</strong> / <strong>下へ移動</strong>、<strong>プレイリストを削除</strong> / <strong>フォルダーを削除</strong>を行います（フォルダーは確認のあと、中身ごと削除されます）。</p>
+<ul class="simple">
+<li><p>プレイリストやフォルダーをドラッグして、順序を変えたりフォルダーに入れたりします。</p></li>
+<li><p>曲をプレイリストにドラッグ＆ドロップすると追加されます。プレイリストを表示しているときは、一覧の中でドラッグして順序を変えます。</p></li>
+<li><p>プレイリストは Rekordbox XML にも書き込まれます。</p></li>
+</ul>
+</section>
+</section>
+<section id="id12">
+<h2>トラックパネル<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
+<p>トラックの一覧の右にある縦のタブ（<strong>編集</strong>、<strong>インデックス</strong>、<strong>タイアップ</strong>、<strong>エクスポート</strong>、<strong>同期</strong>）をクリックすると、選択した曲のパネルが開きます。開いているタブをもう一度クリックすると折りたたまれます。</p>
+<p>複数の曲を選択すると、<strong>エクスポート</strong>と<strong>同期</strong>は選択したすべての曲に適用され（<a class="reference internal" href="sync-export.html"><span class="std std-doc">DJ ソフトとの連携とエクスポート</span></a>を参照）、タイトル・アーティスト・ソースには最初の曲の値が <code class="docutils literal notranslate"><span class="pre">タイトル</span> <span class="pre">ほか</span> <span class="pre">2</span> <span class="pre">曲</span></code> のように表示されます。<strong>編集</strong>、<strong>インデックス</strong>、<strong>タイアップ</strong>は 1 曲しか扱えないため、グレーアウトします。デッキにロード、フィンガープリントを作り直す、Web でタイアップを探す、トラックを Rekordbox XML に同期、トラックのオーディオをレンダリングのショートカットも、このときは動作しません。</p>
+<section id="id13">
+<h3>編集<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<p><img alt="編集タブ" src="_images/track_tab_edit.png" /></p>
+<p>パス、タイトル、アーティスト、アルバム、BPM、キー、レーティング、コメントを修正して、<strong>適用</strong>をクリックします。<strong>リセット</strong>は適用する前の状態に戻します。</p>
+<ul class="simple">
+<li><p><strong>パス</strong>：ファイルを移動したり名前を変えたりしたときに、新しいファイルを指定します。解析、プレイリスト、CUE はそのまま残ります。</p></li>
+<li><p><strong>レーティング</strong>：星をクリックすると設定され、最後の星をもう一度クリックすると消去されます。</p></li>
+</ul>
+</section>
+<section id="id14">
+<h3>インデックス<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<p>検索に使う読みを直接修正できます。タイトル、アーティスト、アルバムをローマ字での読みが、列ごとに 7 つまで入ります。セルに入力すると読みが追加され、セルを空にすると削除されます。修正したら<strong>適用</strong>をクリックします。</p>
+<p><strong>オーディオフィンガープリント</strong>には、この曲がバージョン違いと音楽で検索のインデックスに入っているかが表示されます。<strong>フィンガープリントを作り直す</strong>は、この曲のバージョン違いを探すためのフィンガープリントと、音楽で検索のインデックスを作り直します。</p>
+</section>
+<section id="id15">
+<h3>タイアップ<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
+<p>曲が使われたアニメやゲームなどの作品と、その役割（オープニング、エンディング、挿入歌など）です。<strong>追加…</strong>、<strong>編集…</strong>、<strong>削除</strong>で管理します。</p>
+<ul class="simple">
+<li><p>ボタン（<strong>追加…</strong>、<strong>編集…</strong>）は、作品をどの名前からでも探すか、新しく入力するウィンドウを開きます。作品のカテゴリー、<strong>放送/発売日</strong>（YYYY/MM/DD。日、または月と日は省略できます）、言語ごとのタイトル、別名、参考リンクを設定し、この曲での役割と番号（OP2 なら 2）、詳細を設定します。</p></li>
+<li><p>追加したタイアップは、その曲の他のバージョンにも追加されます（<strong>環境設定 &gt; ライブラリ &gt; 一般</strong>の<strong>タイアップを追加したら他のバージョンにも追加</strong>、初期設定はオン）。</p></li>
+<li><p><strong>Web で探す</strong>は、アプリに入っている主題歌リストと日本語版 Wikipedia、Wikidata で曲を調べ（このとき曲のタイトルとアーティストが送信されます）、候補を表示します。確かな候補にはチェックが付いていて、チェックしたものが追加されます。調べている間も他の曲を調べられます。候補が届いたときに別の曲が選択されていれば、確かな候補を（ない場合は、同じアルバムの他の曲に共通する作品を）確認なしで追加し、ステータスバーに表示します。</p></li>
+</ul>
+<p>新しく解析した曲は、ライブラリにある他のバージョンのタイアップを引き継ぎます。それもない場合は、アプリに付属する、日本語版 Wikipedia から作った主題歌リストでタイアップを探します。このとき何も送信しません（<strong>環境設定 &gt; ライブラリ &gt; 一般</strong>の<strong>新しいトラックのタイアップを探す</strong>、初期設定はオン）。その下の<strong>Wikipedia でも探す</strong>をオンにすると、リストにない曲は日本語版 Wikipedia と Wikidata でも探します（曲のタイトルとアーティストが送信されます。初期設定はオフ）。確かなものが見つからない場合は、同じアルバムの他の曲に共通する作品を追加します。調べる作業は 1 つずつ<strong>タスク</strong>の<strong>タイアップ調査</strong>タブに表示されます。</p>
+</section>
+<section id="id16">
+<h3>エクスポート、同期<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<p><a class="reference internal" href="sync-export.html"><span class="std std-doc">DJ ソフトとの連携とエクスポート</span></a> を参照してください。</p>
+</section>
+</section>
+<section id="id17">
+<h2>タイアップ作品<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h2>
+<p>メニューバーの<strong>タイアップ作品</strong>は、ライブラリのすべてのタイアップ作品を、放送/発売日と使われている曲の数とともに表示します。作品をどの名前からでも探したり、1 つのカテゴリーだけを表示したりできます。作品のカテゴリー、放送/発売日、名前（言語ごとのタイトル、別名）、参考リンクを修正したり、同じ作品 2 つを統合したり（<strong>別の作品に統合…</strong>）、作品をそのタイアップごと削除したり（<strong>作品を削除</strong>）できます。変更内容はライブラリと Rekordbox XML のコメントにすぐ反映されます。</p>
+<p><img alt="タイアップ作品" src="_images/win_works.png" /></p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="editor.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">エディター</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="screen.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">画面構成</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Mixlyzer contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">ライブラリ</a><ul>
+<li><a class="reference internal" href="#id2">曲の追加</a></li>
+<li><a class="reference internal" href="#id3">トラックの一覧</a></li>
+<li><a class="reference internal" href="#id4">検索</a><ul>
+<li><a class="reference internal" href="#id5">韓国語、日本語、中国語の検索</a></li>
+<li><a class="reference internal" href="#id6">フィルター</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id7">音楽で検索</a></li>
+<li><a class="reference internal" href="#id8">ソースパネル</a><ul>
+<li><a class="reference internal" href="#id9">ミックス候補</a></li>
+<li><a class="reference internal" href="#id10">バージョン違い</a></li>
+<li><a class="reference internal" href="#id11">プレイリスト</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id12">トラックパネル</a><ul>
+<li><a class="reference internal" href="#id13">編集</a></li>
+<li><a class="reference internal" href="#id14">インデックス</a></li>
+<li><a class="reference internal" href="#id15">タイアップ</a></li>
+<li><a class="reference internal" href="#id16">エクスポート、同期</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id17">タイアップ作品</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=c6921abe"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/lang.js?v=ae5cc0aa"></script>
+    </body>
+</html>

@@ -1,0 +1,1035 @@
+<!doctype html>
+<html class="no-js" lang="ja-JP" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="索引" href="genindex.html"><link rel="search" title="検索" href="search.html"><link rel="next" title="キーボードショートカット" href="shortcuts.html"><link rel="prev" title="バックアップと復元" href="backup.html">
+        <link rel="prefetch" href="_static/mixlyzer.png" as="image">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>環境設定 - Mixlyzer ユーザーガイド</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/user.css?v=b530aa92" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+<div class="announcement">
+  <aside class="announcement-content">
+     <a class="lang-link" data-lang="en-US" href="../en-US/README.html">English</a> · <a class="lang-link" data-lang="ko-KR" href="../ko-KR/README.html">한국어</a> · <b>日本語</b> 
+  </aside>
+</div>
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="README.html"><div class="brand">Mixlyzer ユーザーガイド</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="README.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="_static/mixlyzer.png" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">Mixlyzer ユーザーガイド</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="検索" name="q" aria-label="検索">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quick-start.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen.html">画面構成</a></li>
+<li class="toctree-l1"><a class="reference internal" href="library.html">ライブラリ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="playback.html">再生とコントローラー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sync-export.html">DJ ソフトとの連携とエクスポート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="backup.html">バックアップと復元</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">環境設定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="shortcuts.html">キーボードショートカット</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/settings.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="id1">
+<h1>環境設定<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p>メニューバーの<strong>環境設定</strong>から開きます。<strong>OK</strong>は保存して閉じる、<strong>適用</strong>は保存してウィンドウを開いたままにする、<strong>キャンセル</strong>は適用していない変更を破棄して閉じる操作です。</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#id2">表示</a></p></li>
+<li><p><a class="reference internal" href="#id8">オーディオ</a></p></li>
+<li><p><a class="reference internal" href="#id13">検索</a></p></li>
+<li><p><a class="reference internal" href="#id7">ライブラリ</a></p></li>
+<li><p><a class="reference internal" href="#id23">解析</a></p></li>
+<li><p><a class="reference internal" href="#id28">ショートカット</a></p></li>
+<li><p><a class="reference internal" href="#midi">MIDI</a></p></li>
+</ul>
+<section id="id2">
+<h2>表示<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h3>一般<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p><img alt="表示 &gt; 一般" src="_images/settings_view_general.png" /></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>言語</p></td>
+<td><p>アプリの言語。<strong>システム</strong>はオペレーティングシステムの言語に従います（かっこ内に表示されます）。次回の起動から適用されます</p></td>
+</tr>
+<tr class="row-odd"><td><p>隠れているときは FPS を下げる</p></td>
+<td><p>ウィンドウがほかのウィンドウに隠れているときや最小化されている間、画面の描画回数を減らして CPU を節約します</p></td>
+</tr>
+<tr class="row-even"><td><p>FPS</p></td>
+<td><p>画面を再描画する目標の頻度</p></td>
+</tr>
+<tr class="row-odd"><td><p>実際の FPS</p></td>
+<td><p>メインビューが実際に再描画された頻度。画面が動いていない間は低く表示されます</p></td>
+</tr>
+<tr class="row-even"><td><p>レコード画像のパス</p></td>
+<td><p>曲にアルバムアートがないとき、デッキコントロールのレコードに描く画像</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id4">
+<h3>表示<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>波形を表示</p></td>
+<td><p>メインビューの波形</p></td>
+</tr>
+<tr class="row-odd"><td><p>ビートグリッドを表示</p></td>
+<td><p>拍と小節の線</p></td>
+</tr>
+<tr class="row-even"><td><p>キーストリップを表示</p></td>
+<td><p>時間に沿ったキーの帯</p></td>
+</tr>
+<tr class="row-odd"><td><p>JumpCUE を表示</p></td>
+<td><p>JumpCUE のマーク</p></td>
+</tr>
+<tr class="row-even"><td><p>フレーズのオーバーレイを表示</p></td>
+<td><p>フレーズの帯</p></td>
+</tr>
+<tr class="row-odd"><td><p>再生中のテンポとキーで表示</p></td>
+<td><p>メインビューとオーバービューの BPM とキーを、テンポフェーダーとキーシフトを反映した値で表示します。オフにすると曲本来の値です</p></td>
+</tr>
+<tr class="row-even"><td><p>変更箇所を強調</p></td>
+<td><p>編集、元に戻す、再解析で変わった箇所が一度点滅します</p></td>
+</tr>
+<tr class="row-odd"><td><p>出力音量をピークメーターの入力に使う</p></td>
+<td><p>オンにするとピークメーターは音量フェーダーを通ったレベル（聞こえている音）を、オフにするとトリムだけを通ったレベルを表示します</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id5">
+<h3>波形<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p><img alt="表示 &gt; 波形" src="_images/settings_view_waveform.png" /></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>波形のスタイル</p></td>
+<td><p><strong>RGB</strong>：低域 / 中域 / 高域の比率で色を付けます。<strong>RGB Phrase</strong>：同じ比率をフレーズの色の色調で描きます。<strong>3Band</strong>：低域（青）、中域（琥珀色）、高域（白）を重ねて描きます</p></td>
+</tr>
+<tr class="row-odd"><td><p>音量の小さい曲は波形を低く</p></td>
+<td><p>音量の小さい曲ほど、メインビューの波形を低く描きます。RGB と RGB Phrase のみに適用されます。オフにすると、すべての曲を同じ高さで描きます。初期設定はオンです</p></td>
+</tr>
+<tr class="row-even"><td><p>スペクトラム</p></td>
+<td><p>再生中の音のスペクトラムの上に、3 つの帯域の範囲が重なって表示されます。範囲をドラッグして帯域を変更できます</p></td>
+</tr>
+<tr class="row-odd"><td><p>フレーム、拡大表示 / 短い表示 / 長い表示</p></td>
+<td><p>メインビューの表示幅（3 秒以下、9 秒以下、それより広いとき）ごとの、波形の棒 1 本あたりの時間。小さいほど細かくなります</p></td>
+</tr>
+<tr class="row-even"><td><p>フィルターの次数</p></td>
+<td><p>帯域を分ける鋭さ。高いほど帯域がきれいに分かれます</p></td>
+</tr>
+<tr class="row-odd"><td><p>低域 / 中域 / 高域</p></td>
+<td><p>各帯域の周波数範囲（Hz）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>下のプレビューに、変更した設定がすぐに反映されます。再解析しなくても、すべての曲に適用されます。</p>
+</section>
+<section id="id6">
+<h3>フレーズラベル<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>ラベルごとに、画面に表示する名前（<strong>別名</strong>）とオーバービューで使う略称を設定します。空欄にすると初期設定の値を使います。</p>
+</section>
+<section id="id7">
+<h3>ライブラリ<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<p>トラックの一覧に表示する列とその順序です。チェックを入れた列が表示され、ドラッグするか<strong>上へ</strong> / <strong>下へ</strong>で順序を変えます。</p>
+</section>
+</section>
+<section id="id8">
+<h2>オーディオ<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<section id="id9">
+<h3>概要<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<p>音が通る経路（デッキ、タイムストレッチ、チャンネル、マスター、出力デバイス）を図で表示します。問題のあるブロックは、黄色（起床が遅れた）や赤色（音切れ、デバイスを開けない）で表示されます。</p>
+<p><img alt="オーディオ &gt; 概要" src="_images/settings_audio_overview.png" /></p>
+</section>
+<section id="id10">
+<h3>エンジン<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>オーディオエンジン</p></td>
+<td><p><strong>Native 優先</strong>：別のプロセスで動くエンジンです。コンピューターの負荷が高くても音が途切れにくく、ミキサー、エフェクト、キーシフトが使えます。起動できない場合は Python エンジンを使います。<strong>Python</strong>：Python エンジンだけを使います。次回の起動から適用されます</p></td>
+</tr>
+<tr class="row-odd"><td><p>プロセスの優先度</p></td>
+<td><p><strong>高</strong>にすると、解析中でも音が途切れにくくなります。すぐに適用されます。Linux と macOS では<strong>スレッドの優先度</strong>です</p></td>
+</tr>
+<tr class="row-even"><td><p>電力スロットリング</p></td>
+<td><p><strong>オフ</strong>：エンジンを常に最高速度で動かします。<strong>システムに任せる</strong>：Windows が電力を節約するためにエンジンを遅くすることがあります</p></td>
+</tr>
+<tr class="row-odd"><td><p>タイムストレッチ プロファイル</p></td>
+<td><p>テンポやキーの変更がどれだけ早く聞こえるか。<strong>xLL</strong> に近いほど早く聞こえますが、ドラムの音が悪くなることがあります。遅延：<strong>HQ</strong> 100 ms、<strong>LL</strong> 74 ms、<strong>xLL</strong> 24 ms。初期設定は <strong>HQ</strong> です</p></td>
+</tr>
+<tr class="row-even"><td><p>オーディオエンジンを再起動</p></td>
+<td><p>エンジンを停止し、同じ出力で再び起動します。再生に問題が起きたときに使います</p></td>
+</tr>
+<tr class="row-odd"><td><p>詳細設定</p></td>
+<td><p>再生に使っていないエンジンのバッファーサイズを表示します</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id11">
+<h3>メイン出力<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<p><img alt="オーディオ &gt; メイン出力" src="_images/settings_audio_output.png" /></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>出力デバイス</p></td>
+<td><p>音を出すデバイス</p></td>
+</tr>
+<tr class="row-odd"><td><p>オーディオ API</p></td>
+<td><p><strong>WASAPI</strong>：遅延が短く、通常はこれを使います。<strong>WASAPI (cpal)</strong>：WASAPI で開けないデバイス用です。Linux では JACK も選べます</p></td>
+</tr>
+<tr class="row-even"><td><p>出力モード</p></td>
+<td><p><strong>共有</strong>：ほかのアプリと一緒に音を出します。<strong>排他</strong>：Mixlyzer だけがデバイスを使い、遅延が最も短くなります。その間、ほかのアプリはそのデバイスから音を出せません</p></td>
+</tr>
+<tr class="row-odd"><td><p>サンプリングレート (排他)</p></td>
+<td><p>排他モードでのデバイスのサンプリングレート。次にロードする曲から適用されます</p></td>
+</tr>
+<tr class="row-even"><td><p>チャンネル</p></td>
+<td><p>マスターを出力するデバイスのチャンネル</p></td>
+</tr>
+<tr class="row-odd"><td><p>バッファーサイズ</p></td>
+<td><p>出力デバイスの手前にためておく音の量。小さいほど反応が速く、大きいほど音が途切れにくくなります</p></td>
+</tr>
+<tr class="row-even"><td><p>出力バッファー、下位 1%、ヒストグラム</p></td>
+<td><p>再生中にバッファーにたまっている量。ヒストグラムが左端に届いていれば、音が途切れたということです</p></td>
+</tr>
+<tr class="row-odd"><td><p>出力レベル制御</p></td>
+<td><p>出力が 0 dBFS を超えないようにします。<strong>ハードクリップ</strong>：超えた部分を切り取ります（歪んで聞こえます）。<strong>ソフトクリップ (tanh)</strong>：頂点を丸く削ります。<strong>リミッター</strong>：超える直前にレベルを滑らかに下げます。出力が 1 ms 遅れます</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>音が途切れる場合は、バッファーサイズを大きくするか、プロセスの優先度を<strong>高</strong>にします。</p>
+</section>
+<section id="id12">
+<h3>メトロノーム<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<p>メトロノームのオン / オフは、エディターのビートグリッドページにあるメトロノームボタン（<code class="docutils literal notranslate"><span class="pre">M</span></code>）で行います。</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>WAV のパス</p></td>
+<td><p>クリック音に使う WAV ファイル</p></td>
+</tr>
+<tr class="row-odd"><td><p>オフセット (ms)</p></td>
+<td><p>拍に対してクリックをずらします。正の値で早く鳴ります</p></td>
+</tr>
+<tr class="row-even"><td><p>ダウンビートの音量 / ピッチ</p></td>
+<td><p>小節の 1 拍目のクリックの音量（%）とピッチ（半音）</p></td>
+</tr>
+<tr class="row-odd"><td><p>拍の音量 / ピッチ</p></td>
+<td><p>残りの拍のクリックの音量とピッチ</p></td>
+</tr>
+<tr class="row-even"><td><p>メトロノームのクリック中は音楽を下げる</p></td>
+<td><p>クリックのたびに音楽を最大 6 dB 下げて、クリックを聞き取りやすくします</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="id13">
+<h2>検索<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h2>
+<p><img alt="検索" src="_images/settings_search.png" /></p>
+<section id="id14">
+<h3>ライブラリの読み<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<p>曲のタイトル、アーティスト、アルバムをどう読んでおくかを設定します。変更すると、保存するときにライブラリを読み直します。</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>漢字</p></td>
+<td><p>かなを含まず漢字で書かれた名前を読む言語。日本語、標準中国語、広東語、韓国漢字音、ベトナム漢字音、台湾華語</p></td>
+</tr>
+<tr class="row-odd"><td><p>混在テキスト</p></td>
+<td><p>ほかの文字と混ざった漢字も、韓国漢字音で見つけられるようにします。かなの隣では、設定した文字数以上続く漢字だけを韓国漢字音で読みます</p></td>
+</tr>
+<tr class="row-even"><td><p>名前の並び順</p></td>
+<td><p>タイトル、アーティスト、アルバム、タイアップの列の並べ方。<strong>表記どおり</strong>、または文字の種類に関係なく読みの順に<strong>読み順: ABC</strong>、<strong>読み順: 가나다</strong>、<strong>読み順: 五十音</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>ライブラリを再読み込み</p></td>
+<td><p>すべての曲の読みを読み直します。インデックスタブで直接修正した読みは保たれます</p></td>
+</tr>
+<tr class="row-even"><td><p>並び替えインデックスを作り直す</p></td>
+<td><p>並べ替えと初声（초성）検索に使うインデックスを作り直します</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id15">
+<h3>検索語<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
+<p>入力した検索語をどう読むかを設定します。</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>漢字</p></td>
+<td><p>検索語の漢字を読む言語</p></td>
+</tr>
+<tr class="row-odd"><td><p>ハングル: 韓国語として</p></td>
+<td><p>ハングルを韓国語として読みます。<code class="docutils literal notranslate"><span class="pre">사랑하는</span> <span class="pre">소행성</span></code> でタイアップ作品の韓国語タイトルを見つけます</p></td>
+</tr>
+<tr class="row-even"><td><p>ハングル: 外来語の表記として</p></td>
+<td><p>ハングルを、外来語を書き表す方式で読みます。<code class="docutils literal notranslate"><span class="pre">유메지</span></code> で 夢路 を見つけます</p></td>
+</tr>
+<tr class="row-odd"><td><p>ハングル: 한/영 切り替えなしの入力</p></td>
+<td><p>入力モードを切り替えないまま打った検索語も見つけます。<code class="docutils literal notranslate"><span class="pre">tkfkdgksms</span></code> で <code class="docutils literal notranslate"><span class="pre">사랑하는</span></code> を見つけます</p></td>
+</tr>
+<tr class="row-even"><td><p>初声 (초성) 検索</p></td>
+<td><p>子音だけを入力すると初声で探します。<code class="docutils literal notranslate"><span class="pre">ㅇㅇㅋㄱ</span></code> で 宵加減テトラゴン（요이카겐）を見つけます</p></td>
+</tr>
+<tr class="row-odd"><td><p>初声 (초성) 検索 (한/영 の切り替えなしで入力)</p></td>
+<td><p>英字入力のまま子音にあたるキーを 3 つ以上打っても、初声検索になります。<code class="docutils literal notranslate"><span class="pre">ddzr</span></code> は <code class="docutils literal notranslate"><span class="pre">ㅇㅇㅋㄱ</span></code> です</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id16">
+<h3>音楽で検索<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>解析時にトラックのインデックスを作成</p></td>
+<td><p>解析のときに、音楽で検索用のインデックスも作成します。1 曲あたり約 6 秒長くかかります</p></td>
+</tr>
+<tr class="row-odd"><td><p>検索する長さ</p></td>
+<td><p>マイクで聞き取った直近の音のうち、検索に使う長さ。メロディーは 8～15 秒のときに最もよく見つかります</p></td>
+</tr>
+<tr class="row-even"><td><p>検索間隔</p></td>
+<td><p>聞き取っている間に検索する間隔</p></td>
+</tr>
+<tr class="row-odd"><td><p>今すぐインデックス作成</p></td>
+<td><p>インデックスのない曲のインデックスを作成します</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="id17">
+<h2>ライブラリ<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h2>
+<section id="id18">
+<h3>一般<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ライブラリのパス</p></td>
+<td><p>ライブラリを保存するフォルダー</p></td>
+</tr>
+<tr class="row-odd"><td><p>ローカルの音楽フォルダー</p></td>
+<td><p>ソースパネルの<strong>ローカルフォルダー</strong>に表示するフォルダー。空欄にするとオペレーティングシステムの標準の音楽フォルダーを使います</p></td>
+</tr>
+<tr class="row-even"><td><p>タイアップを追加したら他のバージョンにも追加</p></td>
+<td><p>タイアップタブで追加したタイアップを、同じ曲の別バージョンにも追加します</p></td>
+</tr>
+<tr class="row-odd"><td><p>新しいトラックのタイアップを探す</p></td>
+<td><p>新しい曲を解析した後、アプリに含まれる日本語版 Wikipedia から作った主題歌の一覧でタイアップを探し、確実なものだけを追加します。何も送信されません。初期設定はオンです</p></td>
+</tr>
+<tr class="row-even"><td><p>Wikipedia でも探す</p></td>
+<td><p>一覧にタイアップがない曲を、日本語版 Wikipedia と Wikidata で探します。このとき曲のタイトルとアーティストが送信されます。初期設定はオフです</p></td>
+</tr>
+<tr class="row-odd"><td><p>作品の他言語のタイトルも探す</p></td>
+<td><p>一覧には作品の日本語のタイトルしかないため、ほかの言語のタイトルを Wikidata で探します。このとき作品の Wikipedia の記事名が送信されます。初期設定はオフです</p></td>
+</tr>
+<tr class="row-even"><td><p>Web 検索のキャッシュを削除</p></td>
+<td><p>30 日間保存される検索結果を削除します。すでに追加したタイアップはそのまま残ります</p></td>
+</tr>
+<tr class="row-odd"><td><p>タイアップのタイトルの言語</p></td>
+<td><p>タイアップ作品を表示する言語。初期設定は<strong>インターフェースの言語</strong>です。その言語のタイトルがない場合は、ほかのタイトルを表示します</p></td>
+</tr>
+<tr class="row-even"><td><p>書き出すタイアップの言語</p></td>
+<td><p>ファイルのタグと Rekordbox XML で共通の、コメントの後に付けるタイアップの言語。初期設定は<strong>タイアップのタイトルの言語と同じ</strong>です</p></td>
+</tr>
+<tr class="row-odd"><td><p>放送/発売日 / 役割 / カテゴリー / 詳細</p></td>
+<td><p>ファイルのタグと Rekordbox XML で共通の、タイアップごとに作品のタイトルの後に書き込む項目。作品が始まった年、役割（OP、ED など）、カテゴリー、詳細です。例：<code class="docutils literal notranslate"><span class="pre">[タイトル</span> <span class="pre">(アニメ,</span> <span class="pre">2022)</span> <span class="pre">OP2,</span> <span class="pre">TV</span> <span class="pre">size]</span></code>。初期設定は<strong>役割</strong>だけです</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id19">
+<h3>データベース<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>エディターでの保存時にライブラリデータベースも更新</p></td>
+<td><p>編集を保存すると、トラックの一覧の BPM、キーと検索用の情報も更新されます</p></td>
+</tr>
+<tr class="row-odd"><td><p>今すぐ同期</p></td>
+<td><p>すべての曲の BPM、キー、検索用の情報を、保存された解析から作り直します。編集タブで直接入力した BPM とキーも変わります。タイトル、アーティスト、レーティング、コメントはそのままです</p></td>
+</tr>
+<tr class="row-even"><td><p>ライブラリのバックアップ / ライブラリの復元</p></td>
+<td><p><a class="reference internal" href="backup.html"><span class="std std-doc">バックアップと復元</span></a>を参照</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id20">
+<h3>バックアップ<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
+<p>同期タブがファイルのタグや rekordbox の解析を書き込む前に作成したバックアップの一覧です。<strong>選択した項目を削除</strong>で削除し、<strong>フォルダーを開く</strong>でバックアップのフォルダーを開きます。</p>
+</section>
+<section id="rekordbox">
+<h3>Rekordbox<a class="headerlink" href="#rekordbox" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rekordbox XML と同期</p></td>
+<td><p>ライブラリを Rekordbox XML ファイルに反映し続けます。初期設定はオンです</p></td>
+</tr>
+<tr class="row-odd"><td><p>XML のパス</p></td>
+<td><p>書き込む XML ファイル</p></td>
+</tr>
+<tr class="row-even"><td><p>テンポのランプの許容誤差</p></td>
+<td><p>rekordbox にはテンポのランプがないため、ランプを一定テンポの短い区間に分けます。小さいほど細かく分けます</p></td>
+</tr>
+<tr class="row-odd"><td><p>コメントにタイアップを付ける</p></td>
+<td><p>XML のコメントの後に <code class="docutils literal notranslate"><span class="pre">[作品</span> <span class="pre">OP;</span> <span class="pre">別作品</span> <span class="pre">ED]</span></code> の形でタイアップを付けます。言語と書き込む項目は一般ページで設定します。ライブラリのコメントはそのままです</p></td>
+</tr>
+<tr class="row-even"><td><p>今すぐ同期</p></td>
+<td><p>設定を保存し、XML 全体を作り直します</p></td>
+</tr>
+<tr class="row-odd"><td><p>ムード</p></td>
+<td><p>rekordbox にフレーズを書き込むときのムード。High、Mid、Low ごとに使えるフレーズ名が異なります。初期設定は <strong>Mid</strong> です</p></td>
+</tr>
+<tr class="row-even"><td><p>ラベルごとのフレーズ</p></td>
+<td><p>Mixlyzer の各ラベルを rekordbox のどのフレーズで書き込むか。<strong>前のフレーズに続ける</strong>を選ぶと、その区間は rekordbox で独立したフレーズにならず、直前のフレーズがその区間の終わりまで続きます。初期設定では SILENCE だけを前のフレーズに続けます</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="serato">
+<h3>Serato<a class="headerlink" href="#serato" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ホットキュー</p></td>
+<td><p>Serato の 8 つのホットキューを何で埋めるか。<strong>JumpCUE (A-H をそのスロットに)</strong>、<strong>CUEポイント (時間順)</strong>、<strong>JumpCUE、残りのスロットに CUEポイント</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>ファイルの Serato ホットキューを残りのスロットに残す</p></td>
+<td><p>Serato で設定したホットキューを空きスロットに残します。オフにするとホットキューをすべて置き換えます</p></td>
+</tr>
+<tr class="row-even"><td><p>ビートグリッドをロック</p></td>
+<td><p>Serato が曲を再解析しても、書き込んだビートグリッドをそのまま保ちます</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id21">
+<h3>ローカルアプリ<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
+<p>同じコンピューターのほかのソフトから解析を依頼できるようにします。<a class="reference internal" href="sync-export.html#id8"><span class="std std-ref">DJ ソフトとの連携とエクスポート</span></a>を参照。</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>このコンピューターのアプリからの解析依頼を受け付ける</p></td>
+<td><p>オンにして適用すると、アプリをペアリングできます。初期設定はオフです</p></td>
+</tr>
+<tr class="row-odd"><td><p>ポート</p></td>
+<td><p>アプリが接続するポート</p></td>
+</tr>
+<tr class="row-even"><td><p>アプリをペアリング</p></td>
+<td><p>2 分間、ペアリングの要求を受け付けます。アプリに表示された 4 桁のコードを入力します</p></td>
+</tr>
+<tr class="row-odd"><td><p>ペアリング解除</p></td>
+<td><p>選んだアプリの接続をすぐに切断します</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id22">
+<h3>詳細設定<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ログをファイルに書き込む</p></td>
+<td><p>アプリのログをファイルに残します。次回の起動から適用されます</p></td>
+</tr>
+<tr class="row-odd"><td><p>ログのパス</p></td>
+<td><p>ログファイルの場所</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="id23">
+<h2>解析<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h2>
+<p>ここで変更した設定は、次に解析する曲から適用されます。解析済みの曲に適用するには、トラックの一覧で右クリック &gt; <strong>トラックを再解析</strong>を選びます。</p>
+<section id="id24">
+<h3>全体<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
+<p><img alt="解析 &gt; 全体" src="_images/settings_analysis_global.png" /></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>同時に解析するトラック数</p></td>
+<td><p>一度に解析する曲数。増やすと速くなりますが、コンピューターの負荷が高くなります</p></td>
+</tr>
+<tr class="row-odd"><td><p>解析プロファイル</p></td>
+<td><p><strong>フル</strong>：すべての解析。<strong>バランス</strong>：より速く、結果はほぼ常に同じです。<strong>高速</strong>：最も速いものの、フレーズと JumpCUE がときどき少し異なります</p></td>
+</tr>
+<tr class="row-even"><td><p>解析の順序と依存関係</p></td>
+<td><p>解析が実行される順序と、互いに必要とする結果。ブロックをクリックするとその設定が開きます</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id25">
+<h3>ビート<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>最小 BPM</p></td>
+<td><p>この値からその 2 倍までのテンポとして読みます（例：110 なら 110～220 BPM）。この範囲外の曲は半分や 2 倍で読まれます</p></td>
+</tr>
+<tr class="row-odd"><td><p>ダイナミック解析</p></td>
+<td><p>オンにすると、曲の中のテンポの変化（区間、ランプ）を検出します。オフにすると曲全体を 1 つの BPM とみなします</p></td>
+</tr>
+<tr class="row-even"><td><p>ダイナミックダウンビート</p></td>
+<td><p>オンにすると、曲の中の端数小節と拍子の変化を検出します。オフにすると曲全体に 1 つの拍子を使います</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id26">
+<h3>キー<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ダイナミック解析</p></td>
+<td><p>オンにすると、曲の中のキーの変化を検出します。オフにすると曲全体に 1 つのキーを使います</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="cue">
+<h3>CUE<a class="headerlink" href="#cue" title="Link to this heading">¶</a></h3>
+<p><img alt="解析 &gt; CUE" src="_images/settings_analysis_cue.png" /></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>自動開始</p></td>
+<td><p>曲の開始位置（リードインの終わり、最初のダウンビートまたは 0:00）に置くマーク。<strong>CUEポイント</strong>、<strong>JumpCUE</strong>、<strong>オフ</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>フレーズラベルごとの CUEポイント</p></td>
+<td><p>ラベルごとに、フレーズの<strong>開始位置</strong>、<strong>終了位置</strong>に CUEポイントを置くかどうか。同じラベルのフレーズが続くとき、<strong>同じラベルの間</strong>の<strong>先頭から</strong> / <strong>末尾から</strong>で、その間の境界のうち先頭から、末尾から何個に置くかを決めます。初期設定では INTERLUDE と OUTRO の開始位置だけに置きます</p></td>
+</tr>
+<tr class="row-even"><td><p>CUEポイントの制限</p></td>
+<td><p><strong>最小間隔 (小節)</strong>：CUEポイント同士をこれより近づけません。<strong>CUEポイントの最大数</strong>：この数まで置きます（AutoCUE のものも数え、常に残ります）。どちらも初期設定はオフです。<strong>優先順位</strong>：CUEポイントを先に残すラベルの順。<strong>先に外す側</strong>：優先順位が同じとき、後ろからか前からか</p></td>
+</tr>
+<tr class="row-odd"><td><p>JumpCUE を解析</p></td>
+<td><p>オフにすると JumpCUE を検出しません。解析が速くなります。自動開始の JumpCUE はそのまま置きます</p></td>
+</tr>
+<tr class="row-even"><td><p>前側の地点 / 後側の地点</p></td>
+<td><p>JumpCUE の 2 つの地点を置ける場所。初期設定は最初の CHORUS と最後の CHORUS です</p></td>
+</tr>
+<tr class="row-odd"><td><p>区間の余裕 (ビート)</p></td>
+<td><p>区間の前後この拍数以内の地点も、その区間とみなします</p></td>
+</tr>
+<tr class="row-even"><td><p>最小スコア</p></td>
+<td><p>これより自然でない JumpCUE は作成しません（0～1）</p></td>
+</tr>
+<tr class="row-odd"><td><p>最小間隔 (ビート)</p></td>
+<td><p>2 つの地点の間の最小の距離</p></td>
+</tr>
+<tr class="row-even"><td><p>歌い出し後の空き (ビート)</p></td>
+<td><p>歌が最初に始まってからこの拍数以内には、地点を置きません</p></td>
+</tr>
+<tr class="row-odd"><td><p>CUEポイント上の JumpCUE を移動</p></td>
+<td><p>2 つの地点がどちらも CUEポイントと重なる場合、JumpCUE を 8 拍前へ移動します</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id27">
+<h3>モデルファイル<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h3>
+<p>ビート、キー、フレーズページの<strong>詳細設定</strong>と CUE ページの <strong>JumpCUE 詳細設定</strong>にあるモデルファイルのパスは、自分で学習したモデルを使うときだけ変更します。空欄にするかファイルがない場合は、標準のモデルを使います。</p>
+</section>
+</section>
+<section id="id28">
+<h2>ショートカット<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h2>
+<p><img alt="ショートカット" src="_images/settings_shortcuts.png" /></p>
+<p>すべての操作のショートカットを変更できます。操作ごとに、メインのショートカットとサブのショートカットを 1 つずつ設定できます。</p>
+<ol class="arabic simple">
+<li><p>一覧で操作を選びます。上部の欄で、操作の名前やキーで検索できます。</p></li>
+<li><p>一覧の下にある<strong>ショートカット</strong>または<strong>サブ</strong>の欄をクリックし、新しいキーを押します。</p></li>
+<li><p>ほかの操作が使っているキーの場合は、置き換えるかどうかを確認します。</p></li>
+</ol>
+<p><strong>デフォルトに戻す</strong>は選んだ操作を、<strong>すべてデフォルトに戻す</strong>はすべての操作を、初期設定のショートカットに戻します。グラフィックカードのオーバーレイなど、ほかのソフトがすでに使っているキーには印が付き、割り当てる前に確認します。初期設定のショートカット一覧は<a class="reference internal" href="shortcuts.html"><span class="std std-doc">キーボードショートカット</span></a>にあります。</p>
+</section>
+<section id="midi">
+<h2>MIDI<a class="headerlink" href="#midi" title="Link to this heading">¶</a></h2>
+<p><img alt="MIDI" src="_images/settings_midi.png" /></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MIDI 入力</p></td>
+<td><p>コントローラー。同じ名前の出力で PLAY と CUE のランプを点灯させます。<strong>更新</strong>で接続されているデバイスを探し直します</p></td>
+</tr>
+<tr class="row-odd"><td><p>ジョグダイヤル: 1 回転のメッセージ数</p></td>
+<td><p>ジョグダイヤル 1 回転のメッセージ数（DDJ-400：720）</p></td>
+</tr>
+<tr class="row-even"><td><p>Learn</p></td>
+<td><p>一覧で選んだ操作に、その次に動かしたコントローラーの操作部を追加します</p></td>
+</tr>
+<tr class="row-odd"><td><p>クリア</p></td>
+<td><p>選んだ操作の MIDI メッセージを消去します</p></td>
+</tr>
+<tr class="row-even"><td><p>rekordbox CSV をインポート</p></td>
+<td><p>rekordbox から書き出した MIDI マッピング（CSV）で、現在のマッピングを置き換えます</p></td>
+</tr>
+<tr class="row-odd"><td><p>デフォルトに戻す / すべてデフォルトに戻す</p></td>
+<td><p>選んだ操作 / すべての操作を初期設定のマッピングに戻します</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>MIDI は Native オーディオエンジンでのみ動作します。デッキ 1 の操作と、ミキサーのチャンネル 1 のフェーダー、EQ に対応しています。</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="shortcuts.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">キーボードショートカット</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="backup.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">バックアップと復元</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Mixlyzer contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">環境設定</a><ul>
+<li><a class="reference internal" href="#id2">表示</a><ul>
+<li><a class="reference internal" href="#id3">一般</a></li>
+<li><a class="reference internal" href="#id4">表示</a></li>
+<li><a class="reference internal" href="#id5">波形</a></li>
+<li><a class="reference internal" href="#id6">フレーズラベル</a></li>
+<li><a class="reference internal" href="#id7">ライブラリ</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id8">オーディオ</a><ul>
+<li><a class="reference internal" href="#id9">概要</a></li>
+<li><a class="reference internal" href="#id10">エンジン</a></li>
+<li><a class="reference internal" href="#id11">メイン出力</a></li>
+<li><a class="reference internal" href="#id12">メトロノーム</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id13">検索</a><ul>
+<li><a class="reference internal" href="#id14">ライブラリの読み</a></li>
+<li><a class="reference internal" href="#id15">検索語</a></li>
+<li><a class="reference internal" href="#id16">音楽で検索</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id17">ライブラリ</a><ul>
+<li><a class="reference internal" href="#id18">一般</a></li>
+<li><a class="reference internal" href="#id19">データベース</a></li>
+<li><a class="reference internal" href="#id20">バックアップ</a></li>
+<li><a class="reference internal" href="#rekordbox">Rekordbox</a></li>
+<li><a class="reference internal" href="#serato">Serato</a></li>
+<li><a class="reference internal" href="#id21">ローカルアプリ</a></li>
+<li><a class="reference internal" href="#id22">詳細設定</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id23">解析</a><ul>
+<li><a class="reference internal" href="#id24">全体</a></li>
+<li><a class="reference internal" href="#id25">ビート</a></li>
+<li><a class="reference internal" href="#id26">キー</a></li>
+<li><a class="reference internal" href="#cue">CUE</a></li>
+<li><a class="reference internal" href="#id27">モデルファイル</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id28">ショートカット</a></li>
+<li><a class="reference internal" href="#midi">MIDI</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=c6921abe"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/lang.js?v=ae5cc0aa"></script>
+    </body>
+</html>

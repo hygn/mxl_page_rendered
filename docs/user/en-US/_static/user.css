@@ -1,0 +1,5 @@
+.sidebar-logo{max-width:72px}
+.sidebar-brand-text{font-size:1.1rem}
+table.docutils td:first-child, table.docutils th:first-child { white-space: nowrap; }
+table.docutils td:first-child img { max-width: none; }
+table.docutils td:not(:first-child) { word-break: keep-all; }
